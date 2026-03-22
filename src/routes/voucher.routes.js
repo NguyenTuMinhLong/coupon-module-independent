@@ -1,10 +1,22 @@
 const router = require('express').Router();
 const controller = require('../controllers/voucher.controller');
-const { validateVoucherLimiter } = require('../middlewares/voucher-rate-limit');
 
+// create voucher
 router.post('/', controller.createVoucher);
+
+// get active vouchers
 router.get('/active', controller.getActiveVouchers);
-router.post('/validate', validateVoucherLimiter, controller.validateVoucher);
-router.post('/apply', controller.applyVoucher);
+
+// validate
+router.post('/validate', controller.validateVoucher);
+
+// reserve
+router.post('/reserve', controller.reserveCoupon);
+
+// commit
+router.post('/commit', controller.commitCoupon);
+
+// rollback
+router.post('/rollback', controller.rollbackCoupon);
 
 module.exports = router;
